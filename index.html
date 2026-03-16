@@ -1,0 +1,883 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RepurposeAI — Turn 1 Post Into 10 in Seconds</title>
+<meta name="description" content="AI-powered content repurposer for Indian creators. Turn any content into Instagram captions, Reels scripts, Twitter threads, LinkedIn posts and more — in Hindi, Hinglish & English.">
+<meta name="keywords" content="content repurposer India, AI caption generator, Instagram captions Hindi, Reels script generator, content creator tools India">
+<link href="https://fonts.googleapis.com/css2?family=Clash+Display:wght@400;500;600;700&family=Satoshi:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0a0a0f;
+  --bg2:#111118;
+  --bg3:#1a1a24;
+  --card:#16161f;
+  --border:#ffffff0f;
+  --border2:#ffffff18;
+  --text:#f0eff5;
+  --text2:#9998b0;
+  --text3:#5c5b72;
+  --purple:#8b5cf6;
+  --purple2:#7c3aed;
+  --pink:#ec4899;
+  --cyan:#06b6d4;
+  --green:#10b981;
+  --orange:#f59e0b;
+  --red:#ef4444;
+  --grad:linear-gradient(135deg,#8b5cf6,#ec4899);
+  --grad2:linear-gradient(135deg,#06b6d4,#8b5cf6);
+  --font:'Satoshi',sans-serif;
+  --display:'Clash Display',sans-serif;
+  --r:12px;
+  --r2:18px;
+  --r3:28px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--font);background:var(--bg);color:var(--text);overflow-x:hidden}
+::-webkit-scrollbar{width:5px}
+::-webkit-scrollbar-track{background:var(--bg)}
+::-webkit-scrollbar-thumb{background:var(--bg3);border-radius:3px}
+
+/* ── NOISE OVERLAY ── */
+body::before{content:'';position:fixed;inset:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");pointer-events:none;z-index:0;opacity:0.4}
+
+/* ── LANDING ── */
+#landing{position:relative;z-index:1}
+#app{display:none;position:relative;z-index:1}
+
+/* NAV */
+.nav{position:fixed;top:0;left:0;right:0;z-index:100;height:60px;display:flex;align-items:center;justify-content:space-between;padding:0 5%;border-bottom:1px solid var(--border);background:rgba(10,10,15,0.85);backdrop-filter:blur(20px)}
+.nav-logo{font-family:var(--display);font-size:20px;font-weight:700;background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;display:flex;align-items:center;gap:8px}
+.nav-logo-icon{width:28px;height:28px;border-radius:8px;background:var(--grad);display:flex;align-items:center;justify-content:center;font-size:14px;-webkit-text-fill-color:#fff}
+.nav-right{display:flex;align-items:center;gap:12px}
+.nav-badge{font-size:11px;padding:4px 10px;border-radius:20px;background:rgba(139,92,246,0.15);color:var(--purple);border:1px solid rgba(139,92,246,0.3);font-weight:500}
+.nav-cta{background:var(--grad);color:#fff;border:none;padding:9px 20px;border-radius:var(--r);font-family:var(--font);font-size:13px;font-weight:500;cursor:pointer;transition:all 0.2s}
+.nav-cta:hover{opacity:0.85;transform:translateY(-1px)}
+
+/* HERO */
+.hero{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:100px 5% 60px;position:relative;overflow:hidden;text-align:center}
+.hero-glow{position:absolute;width:600px;height:600px;border-radius:50%;background:radial-gradient(circle,rgba(139,92,246,0.15),transparent 70%);top:50%;left:50%;transform:translate(-50%,-50%);pointer-events:none}
+.hero-glow2{position:absolute;width:400px;height:400px;border-radius:50%;background:radial-gradient(circle,rgba(236,72,153,0.1),transparent 70%);top:30%;right:10%;pointer-events:none}
+.hero-inner{max-width:800px;position:relative;z-index:1}
+.hero-pill{display:inline-flex;align-items:center;gap:8px;background:rgba(139,92,246,0.1);border:1px solid rgba(139,92,246,0.25);padding:6px 16px;border-radius:20px;font-size:12px;color:var(--purple);font-weight:500;margin-bottom:28px;animation:fadeUp 0.6s ease both}
+.hero-pill-dot{width:6px;height:6px;border-radius:50%;background:var(--purple);animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:0.5;transform:scale(1.3)}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+.hero h1{font-family:var(--display);font-size:clamp(38px,6vw,72px);font-weight:700;line-height:1.05;letter-spacing:-2px;margin-bottom:20px;animation:fadeUp 0.6s ease 0.1s both}
+.hero h1 .grad{background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.hero h1 .grad2{background:var(--grad2);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.hero-sub{font-size:18px;color:var(--text2);line-height:1.7;margin-bottom:36px;font-weight:300;animation:fadeUp 0.6s ease 0.2s both}
+.hero-sub strong{color:var(--text);font-weight:500}
+.hero-actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;animation:fadeUp 0.6s ease 0.3s both}
+.btn-grad{background:var(--grad);color:#fff;border:none;padding:15px 32px;border-radius:var(--r);font-family:var(--font);font-size:15px;font-weight:600;cursor:pointer;transition:all 0.2s;display:inline-flex;align-items:center;gap:8px}
+.btn-grad:hover{transform:translateY(-2px);box-shadow:0 8px 32px rgba(139,92,246,0.4)}
+.btn-outline{background:transparent;color:var(--text);border:1px solid var(--border2);padding:15px 32px;border-radius:var(--r);font-family:var(--font);font-size:15px;font-weight:500;cursor:pointer;transition:all 0.2s}
+.btn-outline:hover{border-color:var(--purple);color:var(--purple)}
+.hero-stats{display:flex;gap:40px;justify-content:center;margin-top:48px;padding-top:40px;border-top:1px solid var(--border);animation:fadeUp 0.6s ease 0.4s both;flex-wrap:wrap}
+.hero-stat-num{font-family:var(--display);font-size:28px;font-weight:700;background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.hero-stat-label{font-size:12px;color:var(--text3);margin-top:2px}
+
+/* PLATFORM ICONS */
+.platforms{display:flex;gap:12px;justify-content:center;margin-top:32px;flex-wrap:wrap;animation:fadeUp 0.6s ease 0.35s both}
+.platform-chip{display:flex;align-items:center;gap:6px;padding:7px 14px;border-radius:20px;border:1px solid var(--border);background:var(--card);font-size:12px;color:var(--text2);font-weight:500}
+.pchip-dot{width:8px;height:8px;border-radius:50%}
+
+/* FEATURES */
+.features{padding:100px 5%;max-width:1100px;margin:0 auto}
+.sec-eyebrow{font-size:12px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin-bottom:12px;text-align:center}
+.sec-title{font-family:var(--display);font-size:clamp(28px,4vw,48px);font-weight:700;text-align:center;letter-spacing:-1px;margin-bottom:16px;color:var(--text)}
+.sec-sub{font-size:16px;color:var(--text2);text-align:center;max-width:500px;margin:0 auto 60px;line-height:1.7}
+.feat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.feat-card{background:var(--card);border:1px solid var(--border);border-radius:var(--r2);padding:28px;transition:all 0.25s;position:relative;overflow:hidden}
+.feat-card::before{content:'';position:absolute;inset:0;background:var(--grad);opacity:0;transition:opacity 0.25s;border-radius:var(--r2)}
+.feat-card:hover{border-color:rgba(139,92,246,0.4);transform:translateY(-4px)}
+.feat-card:hover::before{opacity:0.04}
+.feat-icon{font-size:28px;margin-bottom:16px}
+.feat-title{font-family:var(--display);font-size:16px;font-weight:600;color:var(--text);margin-bottom:8px}
+.feat-desc{font-size:13px;color:var(--text2);line-height:1.6}
+.feat-langs{display:flex;gap:4px;margin-top:10px;flex-wrap:wrap}
+.feat-lang{font-size:10px;padding:2px 8px;border-radius:20px;background:rgba(139,92,246,0.12);color:var(--purple);border:1px solid rgba(139,92,246,0.2)}
+
+/* HOW IT WORKS */
+.how{padding:80px 5%;background:var(--bg2);border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+.how-inner{max-width:900px;margin:0 auto}
+.steps-row{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;margin-top:48px}
+.step-card{text-align:center;padding:32px 24px;background:var(--card);border-radius:var(--r2);border:1px solid var(--border);position:relative}
+.step-num{width:44px;height:44px;border-radius:50%;background:var(--grad);display:flex;align-items:center;justify-content:center;font-family:var(--display);font-size:18px;font-weight:700;color:#fff;margin:0 auto 16px}
+.step-title{font-family:var(--display);font-size:16px;font-weight:600;margin-bottom:8px}
+.step-desc{font-size:13px;color:var(--text2);line-height:1.6}
+.step-arrow{position:absolute;right:-22px;top:50%;transform:translateY(-50%);font-size:20px;color:var(--text3);z-index:1}
+
+/* CTA SECTION */
+.cta-sec{padding:100px 5%;text-align:center}
+.cta-box{max-width:600px;margin:0 auto;background:var(--card);border:1px solid rgba(139,92,246,0.3);border-radius:var(--r3);padding:60px 48px}
+.cta-box h2{font-family:var(--display);font-size:clamp(28px,4vw,42px);font-weight:700;letter-spacing:-1px;margin-bottom:16px}
+.cta-box p{font-size:16px;color:var(--text2);margin-bottom:32px;line-height:1.7}
+
+/* FOOTER */
+footer{padding:32px 5%;border-top:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px}
+.footer-logo{font-family:var(--display);font-size:18px;font-weight:700;background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+
+/* ══════════════════════════════════
+   APP
+══════════════════════════════════ */
+.app-shell{min-height:100vh;background:var(--bg);display:flex;flex-direction:column}
+
+/* APP NAV */
+.app-nav{height:56px;border-bottom:1px solid var(--border);display:flex;align-items:center;padding:0 24px;gap:16px;background:var(--bg);position:sticky;top:0;z-index:100}
+.app-logo{font-family:var(--display);font-size:18px;font-weight:700;background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;cursor:pointer;margin-right:8px}
+.app-nav-right{display:flex;align-items:center;gap:10px;margin-left:auto}
+.app-btn{padding:7px 16px;border-radius:var(--r);font-family:var(--font);font-size:13px;font-weight:500;cursor:pointer;transition:all 0.2s;border:none}
+.app-btn.outline{background:transparent;color:var(--text2);border:1px solid var(--border2)}
+.app-btn.outline:hover{border-color:var(--purple);color:var(--purple)}
+.app-btn.solid{background:var(--grad);color:#fff}
+.app-btn.solid:hover{opacity:0.85}
+
+/* MAIN LAYOUT */
+.app-main{display:grid;grid-template-columns:420px 1fr;flex:1;min-height:calc(100vh - 56px)}
+
+/* LEFT PANEL */
+.input-panel{background:var(--bg2);border-right:1px solid var(--border);display:flex;flex-direction:column;overflow:hidden}
+.ip-header{padding:20px 24px 16px;border-bottom:1px solid var(--border)}
+.ip-title{font-family:var(--display);font-size:18px;font-weight:600;color:var(--text);margin-bottom:4px}
+.ip-sub{font-size:13px;color:var(--text3)}
+.ip-body{flex:1;overflow-y:auto;padding:20px 24px}
+.ip-footer{padding:16px 24px;border-top:1px solid var(--border);display:flex;gap:10px}
+
+/* FORM */
+.form-group{margin-bottom:18px}
+.form-label{font-size:12px;font-weight:500;color:var(--text2);margin-bottom:7px;display:flex;align-items:center;justify-content:space-between}
+.form-label-hint{font-size:11px;color:var(--text3);font-weight:400}
+.form-input,.form-textarea,.form-select{width:100%;font-family:var(--font);font-size:14px;padding:11px 14px;border:1px solid var(--border2);border-radius:var(--r);background:var(--bg3);color:var(--text);outline:none;transition:all 0.2s}
+.form-input:focus,.form-textarea:focus,.form-select:focus{border-color:var(--purple);box-shadow:0 0 0 3px rgba(139,92,246,0.1)}
+.form-input::placeholder,.form-textarea::placeholder{color:var(--text3);font-size:13px}
+.form-textarea{resize:vertical;line-height:1.6;min-height:140px}
+.form-select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' fill='%239998b0' viewBox='0 0 16 16'%3E%3Cpath d='M7.247 11.14L2.451 5.658C1.885 5.013 2.345 4 3.204 4h9.592a1 1 0 0 1 .753 1.659l-4.796 5.48a1 1 0 0 1-1.506 0z'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center;cursor:pointer}
+.form-select option{background:var(--bg3)}
+.char-count{font-size:11px;color:var(--text3);text-align:right;margin-top:4px}
+
+/* LANG TOGGLE */
+.lang-toggle{display:flex;gap:6px;margin-bottom:18px}
+.lang-btn{flex:1;padding:8px;border-radius:var(--r);font-family:var(--font);font-size:12px;font-weight:500;cursor:pointer;border:1px solid var(--border2);background:transparent;color:var(--text2);transition:all 0.2s;text-align:center}
+.lang-btn.active{background:rgba(139,92,246,0.15);border-color:rgba(139,92,246,0.4);color:var(--purple)}
+
+/* OUTPUT TYPES */
+.output-types{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:18px}
+.ot-item{display:flex;align-items:center;gap:8px;padding:10px 12px;border-radius:var(--r);border:1px solid var(--border);background:var(--bg3);cursor:pointer;transition:all 0.2s}
+.ot-item:hover{border-color:var(--purple)}
+.ot-item.selected{border-color:rgba(139,92,246,0.5);background:rgba(139,92,246,0.1)}
+.ot-check{width:16px;height:16px;border-radius:4px;border:1.5px solid var(--border2);display:flex;align-items:center;justify-content:center;font-size:10px;transition:all 0.2s;flex-shrink:0}
+.ot-item.selected .ot-check{background:var(--purple);border-color:var(--purple);color:#fff}
+.ot-label{font-size:12px;color:var(--text2);font-weight:400}
+.ot-item.selected .ot-label{color:var(--text)}
+
+/* GENERATE BTN */
+.gen-btn{width:100%;padding:14px;background:var(--grad);color:#fff;border:none;border-radius:var(--r);font-family:var(--font);font-size:15px;font-weight:600;cursor:pointer;transition:all 0.2s;display:flex;align-items:center;justify-content:center;gap:8px}
+.gen-btn:hover{opacity:0.9;transform:translateY(-1px);box-shadow:0 8px 24px rgba(139,92,246,0.3)}
+.gen-btn:disabled{opacity:0.5;cursor:not-allowed;transform:none}
+
+/* RIGHT PANEL — OUTPUT */
+.output-panel{background:var(--bg);overflow-y:auto;padding:24px}
+.op-empty{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:400px;text-align:center;gap:16px}
+.op-empty-icon{font-size:56px;opacity:0.3}
+.op-empty-title{font-family:var(--display);font-size:22px;font-weight:600;color:var(--text2)}
+.op-empty-sub{font-size:14px;color:var(--text3);max-width:320px;line-height:1.6}
+.op-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px}
+.op-title{font-family:var(--display);font-size:20px;font-weight:600}
+.op-meta{font-size:12px;color:var(--text3)}
+.copy-all-btn{padding:8px 16px;border-radius:var(--r);background:rgba(139,92,246,0.15);color:var(--purple);border:1px solid rgba(139,92,246,0.3);font-family:var(--font);font-size:12px;font-weight:500;cursor:pointer;transition:all 0.2s}
+.copy-all-btn:hover{background:rgba(139,92,246,0.25)}
+
+/* OUTPUT CARDS */
+.output-section{margin-bottom:24px}
+.os-header{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.os-platform-icon{width:32px;height:32px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0}
+.os-platform-name{font-family:var(--display);font-size:14px;font-weight:600;color:var(--text)}
+.os-count{font-size:11px;color:var(--text3);background:var(--bg3);padding:2px 8px;border-radius:10px}
+.output-card{background:var(--card);border:1px solid var(--border);border-radius:var(--r2);padding:18px;margin-bottom:10px;position:relative;transition:all 0.2s}
+.output-card:hover{border-color:var(--border2)}
+.oc-label{font-size:10px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:var(--text3);margin-bottom:10px;display:flex;align-items:center;justify-content:space-between}
+.oc-text{font-size:14px;color:var(--text);line-height:1.7;white-space:pre-wrap}
+.oc-hashtags{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.oc-hashtag{font-size:12px;color:var(--cyan);background:rgba(6,182,212,0.08);padding:3px 10px;border-radius:20px;border:1px solid rgba(6,182,212,0.15)}
+.oc-actions{display:flex;gap:6px;margin-top:12px}
+.oc-btn{padding:6px 14px;border-radius:8px;font-family:var(--font);font-size:12px;font-weight:500;cursor:pointer;border:none;transition:all 0.2s}
+.oc-btn.copy{background:var(--bg3);color:var(--text2);border:1px solid var(--border)}
+.oc-btn.copy:hover{border-color:var(--purple);color:var(--purple)}
+.oc-btn.copied{background:rgba(16,185,129,0.15);color:var(--green);border:1px solid rgba(16,185,129,0.3)}
+.oc-btn.regen{background:rgba(139,92,246,0.1);color:var(--purple);border:1px solid rgba(139,92,246,0.2)}
+.oc-btn.regen:hover{background:rgba(139,92,246,0.2)}
+
+/* LOADING */
+.loading-overlay{position:fixed;inset:0;z-index:999;background:rgba(10,10,15,0.85);display:none;flex-direction:column;align-items:center;justify-content:center;gap:16px;backdrop-filter:blur(8px)}
+.loading-spinner{width:48px;height:48px;border:3px solid var(--border2);border-top-color:var(--purple);border-radius:50%;animation:spin 0.8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.loading-text{font-size:15px;color:var(--text2)}
+.loading-sub{font-size:13px;color:var(--text3)}
+
+/* TOAST */
+.toast{position:fixed;bottom:24px;right:24px;z-index:9999;background:var(--card);color:var(--text);padding:12px 20px;border-radius:var(--r);font-size:14px;font-weight:500;box-shadow:0 8px 32px rgba(0,0,0,0.4);display:flex;align-items:center;gap:10px;transform:translateY(60px);opacity:0;transition:all 0.3s;border:1px solid var(--border2)}
+.toast.show{transform:translateY(0);opacity:1}
+.toast.success{border-color:rgba(16,185,129,0.4);color:var(--green)}
+.toast.error{border-color:rgba(239,68,68,0.4);color:var(--red)}
+
+/* PLATFORM COLORS */
+.p-instagram{background:linear-gradient(135deg,#f09433,#e6683c,#dc2743,#cc2366,#bc1888)}
+.p-twitter{background:#1da1f2}
+.p-linkedin{background:#0077b5}
+.p-youtube{background:#ff0000}
+.p-reels{background:linear-gradient(135deg,#8b5cf6,#ec4899)}
+
+/* RESPONSIVE */
+@media(max-width:768px){
+  .app-main{grid-template-columns:1fr}
+  .output-panel{display:none}
+  .feat-grid{grid-template-columns:1fr}
+  .steps-row{grid-template-columns:1fr}
+  .step-arrow{display:none}
+}
+
+/* ANIMATIONS */
+.fade-in{animation:fadeUp 0.4s ease both}
+</style>
+</head>
+<body>
+
+<div class="toast" id="toast"></div>
+<div class="loading-overlay" id="loadingOverlay">
+  <div class="loading-spinner"></div>
+  <div class="loading-text" id="loadingText">AI is repurposing your content...</div>
+  <div class="loading-sub" id="loadingSubText">Generating captions, threads, scripts & more</div>
+</div>
+
+<!-- ════════════════════════════════
+     LANDING PAGE
+════════════════════════════════ -->
+<div id="landing">
+
+<nav class="nav">
+  <div class="nav-logo"><div class="nav-logo-icon">✦</div>RepurposeAI</div>
+  <div class="nav-right">
+    <div class="nav-badge">Free for creators</div>
+    <button class="nav-cta" onclick="openApp()">Start Creating →</button>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="hero-glow"></div>
+  <div class="hero-glow2"></div>
+  <div class="hero-inner">
+    <div class="hero-pill"><div class="hero-badge-dot hero-pill-dot"></div>Made for Indian Creators 🇮🇳</div>
+    <h1>Turn <span class="grad">1 Post</span> Into<br><span class="grad2">10 Pieces</span> of Content</h1>
+    <p class="hero-sub">Paste any idea, video script, or blog — AI instantly generates <strong>Instagram captions, Reels scripts, Twitter threads, LinkedIn posts</strong> and more. In <strong>Hindi, Hinglish & English.</strong></p>
+    <div class="hero-actions">
+      <button class="btn-grad" onclick="openApp()">✦ Start Repurposing Free →</button>
+      <button class="btn-outline">See Examples</button>
+    </div>
+    <div class="platforms">
+      <div class="platform-chip"><div class="pchip-dot" style="background:linear-gradient(135deg,#f09433,#bc1888)"></div>Instagram</div>
+      <div class="platform-chip"><div class="pchip-dot" style="background:#1da1f2"></div>Twitter/X</div>
+      <div class="platform-chip"><div class="pchip-dot" style="background:#0077b5"></div>LinkedIn</div>
+      <div class="platform-chip"><div class="pchip-dot" style="background:#ff0000"></div>YouTube Shorts</div>
+      <div class="platform-chip"><div class="pchip-dot" style="background:linear-gradient(135deg,#8b5cf6,#ec4899)"></div>Reels</div>
+    </div>
+    <div class="hero-stats">
+      <div><div class="hero-stat-num">10x</div><div class="hero-stat-label">More content output</div></div>
+      <div><div class="hero-stat-num">30s</div><div class="hero-stat-label">Generation time</div></div>
+      <div><div class="hero-stat-num">3</div><div class="hero-stat-label">Languages supported</div></div>
+      <div><div class="hero-stat-num">Free</div><div class="hero-stat-label">Always free to use</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="features">
+  <div class="sec-eyebrow">What you get</div>
+  <h2 class="sec-title">Everything a creator needs</h2>
+  <p class="sec-sub">One input, ten outputs. Stop spending hours repurposing manually.</p>
+  <div class="feat-grid">
+    <div class="feat-card">
+      <div class="feat-icon">📸</div>
+      <div class="feat-title">Instagram Captions</div>
+      <div class="feat-desc">3 caption variations — short punchy, medium engaging, long storytelling. With emojis and CTA.</div>
+      <div class="feat-langs"><span class="feat-lang">Hindi</span><span class="feat-lang">Hinglish</span><span class="feat-lang">English</span></div>
+    </div>
+    <div class="feat-card">
+      <div class="feat-icon">🎬</div>
+      <div class="feat-title">Reels Scripts</div>
+      <div class="feat-desc">Hook + body + CTA format. Optimized for first 3 seconds. Includes B-roll suggestions.</div>
+      <div class="feat-langs"><span class="feat-lang">Hindi</span><span class="feat-lang">Hinglish</span><span class="feat-lang">English</span></div>
+    </div>
+    <div class="feat-card">
+      <div class="feat-icon">🐦</div>
+      <div class="feat-title">Twitter/X Threads</div>
+      <div class="feat-desc">5-tweet thread with hook, value, and engagement CTA. Perfectly formatted for X.</div>
+      <div class="feat-langs"><span class="feat-lang">English</span><span class="feat-lang">Hinglish</span></div>
+    </div>
+    <div class="feat-card">
+      <div class="feat-icon">💼</div>
+      <div class="feat-title">LinkedIn Posts</div>
+      <div class="feat-desc">Professional storytelling format. Personal + insight + CTA. Made for maximum reach.</div>
+      <div class="feat-langs"><span class="feat-lang">English</span></div>
+    </div>
+    <div class="feat-card">
+      <div class="feat-icon">#️⃣</div>
+      <div class="feat-title">Hashtag Sets</div>
+      <div class="feat-desc">3 sets — niche, trending, and broad. Researched for Indian creator audience.</div>
+      <div class="feat-langs"><span class="feat-lang">Instagram</span><span class="feat-lang">Twitter</span><span class="feat-lang">LinkedIn</span></div>
+    </div>
+    <div class="feat-card">
+      <div class="feat-icon">▶️</div>
+      <div class="feat-title">YouTube Shorts Script</div>
+      <div class="feat-desc">60-second script with hook, main content, and subscribe CTA. Optimized for retention.</div>
+      <div class="feat-langs"><span class="feat-lang">Hindi</span><span class="feat-lang">English</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="how">
+  <div class="how-inner">
+    <div class="sec-eyebrow" style="text-align:center">How it works</div>
+    <h2 class="sec-title">3 steps. 30 seconds.</h2>
+    <div class="steps-row">
+      <div class="step-card">
+        <div class="step-num">1</div>
+        <div class="step-title">Paste your content</div>
+        <div class="step-desc">Paste any idea, script, blog post, or YouTube video description</div>
+        <div class="step-arrow">→</div>
+      </div>
+      <div class="step-card">
+        <div class="step-num">2</div>
+        <div class="step-title">Choose platforms</div>
+        <div class="step-desc">Select which platforms and language you want content for</div>
+        <div class="step-arrow">→</div>
+      </div>
+      <div class="step-card">
+        <div class="step-num">3</div>
+        <div class="step-title">Copy & post</div>
+        <div class="step-desc">Get 10+ pieces of content instantly. Copy and post everywhere!</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="cta-sec">
+  <div class="cta-box">
+    <h2>Start repurposing <span style="background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text">for free</span></h2>
+    <p>No signup needed. No credit card. Just paste and generate. Built for Indian creators.</p>
+    <button class="btn-grad" onclick="openApp()">✦ Try it Now — It's Free →</button>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-logo">RepurposeAI</div>
+  <div style="font-size:13px;color:var(--text3)">© 2025 RepurposeAI · Built for Indian Creators 🇮🇳</div>
+</footer>
+
+</div>
+
+<!-- ════════════════════════════════
+     APP
+════════════════════════════════ -->
+<div id="app">
+<div class="app-shell">
+
+  <div class="app-nav">
+    <div class="app-logo" onclick="goHome()">✦ RepurposeAI</div>
+    <div class="app-nav-right">
+      <button class="app-btn outline" onclick="clearAll()">Clear</button>
+      <button class="app-btn solid" onclick="generateContent()">✦ Generate</button>
+    </div>
+  </div>
+
+  <div class="app-main">
+
+    <!-- INPUT PANEL -->
+    <div class="input-panel">
+      <div class="ip-header">
+        <div class="ip-title">Your Content</div>
+        <div class="ip-sub">Paste anything — idea, script, blog, video description</div>
+      </div>
+      <div class="ip-body">
+
+        <!-- LANGUAGE -->
+        <div class="form-group">
+          <label class="form-label">Output Language</label>
+          <div class="lang-toggle">
+            <div class="lang-btn active" onclick="setLang('hinglish',this)">🇮🇳 Hinglish</div>
+            <div class="lang-btn" onclick="setLang('hindi',this)">हिंदी</div>
+            <div class="lang-btn" onclick="setLang('english',this)">English</div>
+          </div>
+        </div>
+
+        <!-- CONTENT TYPE -->
+        <div class="form-group">
+          <label class="form-label">Content Type <span class="form-label-hint">What are you repurposing?</span></label>
+          <select class="form-select" id="contentType">
+            <option value="idea">💡 Content idea / topic</option>
+            <option value="script">🎬 Video script / transcript</option>
+            <option value="blog">📝 Blog post / article</option>
+            <option value="product">🛍️ Product / service description</option>
+            <option value="story">📖 Personal story / experience</option>
+          </select>
+        </div>
+
+        <!-- NICHE -->
+        <div class="form-group">
+          <label class="form-label">Your Niche <span class="form-label-hint">Helps AI write better</span></label>
+          <select class="form-select" id="niche">
+            <option value="general">🌟 General / Lifestyle</option>
+            <option value="tech">💻 Tech / Coding</option>
+            <option value="business">💼 Business / Startup</option>
+            <option value="fitness">💪 Fitness / Health</option>
+            <option value="food">🍕 Food / Cooking</option>
+            <option value="travel">✈️ Travel</option>
+            <option value="finance">💰 Finance / Investing</option>
+            <option value="education">📚 Education / Study</option>
+            <option value="fashion">👗 Fashion / Beauty</option>
+            <option value="motivation">🔥 Motivation / Self-help</option>
+          </select>
+        </div>
+
+        <!-- CONTENT INPUT -->
+        <div class="form-group">
+          <label class="form-label">Paste Your Content</label>
+          <textarea class="form-textarea" id="contentInput" rows="6" placeholder="Example: 5 tips to grow your Instagram account fast in 2025. Tip 1: Post Reels every day. Tip 2: Use trending audio. Tip 3: Engage with comments..." oninput="updateCharCount()" style="min-height:160px"></textarea>
+          <div class="char-count" id="charCount">0 / 2000 characters</div>
+        </div>
+
+        <!-- OUTPUT TYPES -->
+        <div class="form-group">
+          <label class="form-label">Generate For</label>
+          <div class="output-types">
+            <div class="ot-item selected" data-type="instagram" onclick="toggleOutput(this)">
+              <div class="ot-check">✓</div>
+              <div class="ot-label">📸 Instagram Captions</div>
+            </div>
+            <div class="ot-item selected" data-type="reels" onclick="toggleOutput(this)">
+              <div class="ot-check">✓</div>
+              <div class="ot-label">🎬 Reels Script</div>
+            </div>
+            <div class="ot-item selected" data-type="twitter" onclick="toggleOutput(this)">
+              <div class="ot-check">✓</div>
+              <div class="ot-label">🐦 Twitter Thread</div>
+            </div>
+            <div class="ot-item selected" data-type="linkedin" onclick="toggleOutput(this)">
+              <div class="ot-check">✓</div>
+              <div class="ot-label">💼 LinkedIn Post</div>
+            </div>
+            <div class="ot-item selected" data-type="hashtags" onclick="toggleOutput(this)">
+              <div class="ot-check">✓</div>
+              <div class="ot-label">#️⃣ Hashtag Sets</div>
+            </div>
+            <div class="ot-item selected" data-type="shorts" onclick="toggleOutput(this)">
+              <div class="ot-check">✓</div>
+              <div class="ot-label">▶️ YouTube Shorts</div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+      <div class="ip-footer">
+        <button class="gen-btn" id="genBtn" onclick="generateContent()">✦ Generate All Content →</button>
+      </div>
+    </div>
+
+    <!-- OUTPUT PANEL -->
+    <div class="output-panel" id="outputPanel">
+      <div class="op-empty" id="opEmpty">
+        <div class="op-empty-icon">✦</div>
+        <div class="op-empty-title">Your content will appear here</div>
+        <div class="op-empty-sub">Paste your content on the left and click Generate to get Instagram captions, Reels scripts, Twitter threads and more</div>
+      </div>
+      <div id="outputContent" style="display:none">
+        <div class="op-header">
+          <div>
+            <div class="op-title">Generated Content</div>
+            <div class="op-meta" id="opMeta"></div>
+          </div>
+          <button class="copy-all-btn" onclick="copyAll()">Copy All</button>
+        </div>
+        <div id="outputSections"></div>
+      </div>
+    </div>
+
+  </div>
+</div>
+</div>
+
+<script>
+// ═══════════════════════════════════════
+// STATE
+// ═══════════════════════════════════════
+let selectedLang = 'hinglish';
+let selectedOutputs = new Set(['instagram','reels','twitter','linkedin','hashtags','shorts']);
+let lastGeneratedContent = '';
+
+// ═══════════════════════════════════════
+// NAVIGATION
+// ═══════════════════════════════════════
+function openApp(){
+  document.getElementById('landing').style.display='none';
+  document.getElementById('app').style.display='block';
+}
+function goHome(){
+  document.getElementById('app').style.display='none';
+  document.getElementById('landing').style.display='block';
+}
+function clearAll(){
+  document.getElementById('contentInput').value='';
+  document.getElementById('charCount').textContent='0 / 2000 characters';
+  document.getElementById('opEmpty').style.display='flex';
+  document.getElementById('outputContent').style.display='none';
+  lastGeneratedContent='';
+}
+
+// ═══════════════════════════════════════
+// LANGUAGE
+// ═══════════════════════════════════════
+function setLang(lang, el){
+  selectedLang=lang;
+  document.querySelectorAll('.lang-btn').forEach(b=>b.classList.remove('active'));
+  el.classList.add('active');
+}
+
+// ═══════════════════════════════════════
+// OUTPUT TOGGLES
+// ═══════════════════════════════════════
+function toggleOutput(el){
+  const type=el.dataset.type;
+  if(selectedOutputs.has(type)){
+    if(selectedOutputs.size===1){showToast('Select at least one output','error');return;}
+    selectedOutputs.delete(type);
+    el.classList.remove('selected');
+  } else {
+    selectedOutputs.add(type);
+    el.classList.add('selected');
+  }
+}
+
+// ═══════════════════════════════════════
+// CHAR COUNT
+// ═══════════════════════════════════════
+function updateCharCount(){
+  const val=document.getElementById('contentInput').value;
+  const el=document.getElementById('charCount');
+  el.textContent=val.length+' / 2000 characters';
+  el.style.color=val.length>1800?'var(--orange)':'var(--text3)';
+}
+
+// ═══════════════════════════════════════
+// AI CALL
+// ═══════════════════════════════════════
+async function callAI(prompt){
+  const resp=await fetch('https://api.anthropic.com/v1/messages',{
+    method:'POST',
+    headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({
+      model:'claude-sonnet-4-20250514',
+      max_tokens:4000,
+      messages:[{role:'user',content:prompt}]
+    })
+  });
+  const data=await resp.json();
+  return data.content?.[0]?.text||'';
+}
+
+// ═══════════════════════════════════════
+// GENERATE
+// ═══════════════════════════════════════
+async function generateContent(){
+  const content=document.getElementById('contentInput').value.trim();
+  if(!content){showToast('Please paste your content first','error');return;}
+  if(content.length<20){showToast('Content too short — add more detail','error');return;}
+
+  const type=document.getElementById('contentType').value;
+  const niche=document.getElementById('niche').value;
+  const langLabel=selectedLang==='hindi'?'Hindi (Devanagari script)':selectedLang==='hinglish'?'Hinglish (Hindi words written in English/Roman script, very casual and conversational like Indian creators speak)':'English';
+  const outputs=[...selectedOutputs];
+
+  const outputInstructions=[];
+  if(outputs.includes('instagram')) outputInstructions.push(`
+INSTAGRAM_CAPTIONS:
+Write 3 Instagram captions in ${langLabel}:
+Caption 1 (Short & Punchy): 1-2 lines, strong hook, 1-2 emojis
+Caption 2 (Medium): 3-4 lines, value + CTA, relevant emojis
+Caption 3 (Long Story): 6-8 lines, storytelling format, strong CTA at end
+Format: start each with "CAPTION_1:", "CAPTION_2:", "CAPTION_3:"`);
+
+  if(outputs.includes('reels')) outputInstructions.push(`
+REELS_SCRIPT:
+Write a 30-60 second Reels script in ${langLabel}:
+- HOOK (first 3 seconds — must stop scroll)
+- MAIN CONTENT (3-4 key points)
+- CTA (subscribe/follow/comment)
+Include [VISUAL CUE] suggestions in brackets
+Format: start with "REELS_SCRIPT:"`);
+
+  if(outputs.includes('twitter')) outputInstructions.push(`
+TWITTER_THREAD:
+Write a 5-tweet Twitter/X thread in ${langLabel}:
+Tweet 1: Hook tweet (must make people want to read more)
+Tweets 2-4: Value/insight tweets
+Tweet 5: Summary + CTA + follow request
+Each tweet max 280 chars. Format: "TWEET_1:", "TWEET_2:", etc.`);
+
+  if(outputs.includes('linkedin')) outputInstructions.push(`
+LINKEDIN_POST:
+Write a LinkedIn post in English (professional tone):
+- Opening hook line (no "I am excited to share")
+- Personal story or insight (3-4 paragraphs)
+- Key lesson / takeaway
+- Engaging question for comments
+Format: start with "LINKEDIN_POST:"`);
+
+  if(outputs.includes('hashtags')) outputInstructions.push(`
+HASHTAG_SETS:
+Generate 3 sets of hashtags:
+Set 1 (Niche - 10 tags): Very specific to the topic
+Set 2 (Trending - 10 tags): Popular trending tags for Indian audience
+Set 3 (Broad - 10 tags): General reach tags
+Format: "HASHTAG_SET_1:", "HASHTAG_SET_2:", "HASHTAG_SET_3:"`);
+
+  if(outputs.includes('shorts')) outputInstructions.push(`
+YOUTUBE_SHORTS_SCRIPT:
+Write a 60-second YouTube Shorts script in ${langLabel}:
+- TITLE suggestion
+- HOOK (0-5 seconds)
+- CONTENT (10-50 seconds, numbered points)
+- OUTRO (50-60 seconds, subscribe CTA)
+Format: start with "SHORTS_SCRIPT:"`);
+
+  const prompt=`You are an expert social media content creator and copywriter specializing in Indian creator content.
+
+Content Type: ${type}
+Creator Niche: ${niche}
+Language: ${langLabel}
+
+Original Content:
+"${content}"
+
+Generate the following content formats. Be creative, engaging, and authentic. Match the tone and style that works for Indian social media audiences:
+
+${outputInstructions.join('\n\n')}
+
+Important rules:
+- For Hinglish: mix Hindi words naturally with English, like how Indian creators actually talk (e.g., "Yaar, this is next level!", "Bohot important hai ye")
+- For Hindi: use proper Hindi in Devanagari script
+- Make content feel authentic, not robotic
+- Use relevant emojis naturally
+- Each piece should be ready to post as-is`;
+
+  showLoading('AI is repurposing your content...','Generating captions, threads, scripts & more');
+  const btn=document.getElementById('genBtn');
+  btn.disabled=true;
+
+  try{
+    const result=await callAI(prompt);
+    if(result){
+      lastGeneratedContent=result;
+      renderOutput(result, outputs);
+      showToast('Content generated successfully!','success');
+    } else {
+      showToast('Generation failed — try again','error');
+    }
+  }catch(e){
+    showToast('AI unavailable — add your API key to enable AI features','error');
+    renderDemoOutput(outputs);
+  }
+  hideLoading();
+  btn.disabled=false;
+}
+
+// ═══════════════════════════════════════
+// RENDER OUTPUT
+// ═══════════════════════════════════════
+function renderOutput(text, outputs){
+  document.getElementById('opEmpty').style.display='none';
+  document.getElementById('outputContent').style.display='block';
+  document.getElementById('opMeta').textContent=outputs.length+' content types generated · '+new Date().toLocaleTimeString();
+
+  const sections=document.getElementById('outputSections');
+  sections.innerHTML='';
+
+  if(outputs.includes('instagram')){
+    const caps=extractSection(text,['CAPTION_1','CAPTION_2','CAPTION_3'],['REELS_SCRIPT','TWITTER','LINKEDIN','HASHTAG','SHORTS']);
+    if(caps){
+      sections.appendChild(createSection('📸','Instagram Captions','p-instagram',[
+        {label:'Short & Punchy',text:extractBetween(text,'CAPTION_1:','CAPTION_2:')},
+        {label:'Medium',text:extractBetween(text,'CAPTION_2:','CAPTION_3:')},
+        {label:'Long Story',text:extractBetween(text,'CAPTION_3:',['REELS_SCRIPT:','TWITTER_THREAD:','LINKEDIN_POST:','HASHTAG_SET','SHORTS_SCRIPT:','YOUTUBE'])}
+      ]));
+    }
+  }
+
+  if(outputs.includes('reels')){
+    const script=extractBetween(text,'REELS_SCRIPT:',['TWITTER_THREAD:','TWITTER THREAD','TWEET_1:','LINKEDIN_POST:','HASHTAG_SET','SHORTS_SCRIPT:']);
+    if(script) sections.appendChild(createSection('🎬','Reels Script','p-reels',[{label:'30-60 Second Script',text:script}]));
+  }
+
+  if(outputs.includes('twitter')){
+    const tweets=[];
+    for(let i=1;i<=5;i++){
+      const t=extractBetween(text,'TWEET_'+i+':','TWEET_'+(i+1)+':',i===5?['LINKEDIN_POST:','HASHTAG_SET','SHORTS_SCRIPT:']:null);
+      if(t) tweets.push({label:'Tweet '+i+(i===1?' — Hook':''),text:t});
+    }
+    if(tweets.length) sections.appendChild(createSection('🐦','Twitter/X Thread','p-twitter',tweets));
+  }
+
+  if(outputs.includes('linkedin')){
+    const li=extractBetween(text,'LINKEDIN_POST:',['HASHTAG_SET_1:','HASHTAG SET','SHORTS_SCRIPT:','YOUTUBE_SHORTS']);
+    if(li) sections.appendChild(createSection('💼','LinkedIn Post','p-linkedin',[{label:'Professional Post',text:li}]));
+  }
+
+  if(outputs.includes('hashtags')){
+    const h1=extractBetween(text,'HASHTAG_SET_1:','HASHTAG_SET_2:');
+    const h2=extractBetween(text,'HASHTAG_SET_2:','HASHTAG_SET_3:');
+    const h3=extractBetween(text,'HASHTAG_SET_3:',['SHORTS_SCRIPT:','YOUTUBE_SHORTS','---']);
+    const hsets=[];
+    if(h1) hsets.push({label:'Niche Tags',text:h1,isHashtag:true});
+    if(h2) hsets.push({label:'Trending Tags',text:h2,isHashtag:true});
+    if(h3) hsets.push({label:'Broad Tags',text:h3,isHashtag:true});
+    if(hsets.length) sections.appendChild(createSection('#️⃣','Hashtag Sets','p-instagram',hsets));
+  }
+
+  if(outputs.includes('shorts')){
+    const s=extractBetween(text,'SHORTS_SCRIPT:',['---','END','DONE']);
+    if(s) sections.appendChild(createSection('▶️','YouTube Shorts Script','p-youtube',[{label:'60-Second Script',text:s}]));
+  }
+}
+
+function extractBetween(text, start, ends, fallbackEnds){
+  const si=text.indexOf(start);
+  if(si===-1) return null;
+  const content=text.slice(si+start.length);
+  const endList=Array.isArray(ends)?ends:[ends];
+  if(fallbackEnds) endList.push(...(Array.isArray(fallbackEnds)?fallbackEnds:[fallbackEnds]));
+  let ei=content.length;
+  endList.forEach(e=>{
+    if(!e) return;
+    const i=content.indexOf(e);
+    if(i!==-1&&i<ei) ei=i;
+  });
+  return content.slice(0,ei).trim()||null;
+}
+
+function extractSection(text,starts,ends){
+  return starts.some(s=>text.includes(s));
+}
+
+function createSection(icon, title, colorClass, items){
+  const sec=document.createElement('div');
+  sec.className='output-section fade-in';
+  const isHashtag=items.some(i=>i.isHashtag);
+  sec.innerHTML=`
+    <div class="os-header">
+      <div class="os-platform-icon ${colorClass}" style="font-size:18px;color:#fff">${icon}</div>
+      <div class="os-platform-name">${title}</div>
+      <div class="os-count">${items.length} ${items.length===1?'piece':'pieces'}</div>
+    </div>
+    ${items.map((item,idx)=>`
+      <div class="output-card">
+        <div class="oc-label">
+          <span>${item.label||'Generated content'}</span>
+          <span style="color:var(--text3)">${item.text?(item.text.length+' chars'):''}</span>
+        </div>
+        ${isHashtag
+          ?`<div class="oc-hashtags">${(item.text||'').split(/\s+/).filter(t=>t.startsWith('#')).map(t=>`<span class="oc-hashtag">${t}</span>`).join('')||`<div class="oc-text">${item.text||''}</div>`}</div>`
+          :`<div class="oc-text">${item.text||''}</div>`}
+        <div class="oc-actions">
+          <button class="oc-btn copy" onclick="copyCard(this,'${encodeURIComponent(item.text||'')}')">Copy</button>
+          <button class="oc-btn regen" onclick="regenItem(this,'${title}','${item.label}')">↻ Regenerate</button>
+        </div>
+      </div>`).join('')}`;
+  return sec;
+}
+
+function renderDemoOutput(outputs){
+  document.getElementById('opEmpty').style.display='none';
+  document.getElementById('outputContent').style.display='block';
+  document.getElementById('opMeta').textContent='Demo output — add API key for real AI generation';
+  const sections=document.getElementById('outputSections');
+  sections.innerHTML='';
+  const demo=[{icon:'📸',title:'Instagram Caption',cl:'p-instagram',label:'Sample',text:'Yaar, kuch aisa seekha aaj jo life change kar dega! 🔥\n\nPichle 6 mahine se struggle kar raha tha, but finally ek cheez ne sab kuch badal diya...\n\nIs post mein share kar raha hoon wo secrets jo mere liye kaam aaye. Save karo, kaam aayega! 💾\n\n#Hinglish #IndianCreator #ContentCreation'},{icon:'🎬',title:'Reels Script',cl:'p-reels',label:'Script',text:'[HOOK - 0-3 sec]\nRuk ja! Ye 3 tips nahi jaanta toh tu peeche reh jayega...\n\n[MAIN - 3-45 sec]\nPoint 1: Consistency is key - roz ek piece of content\nPoint 2: [VISUAL: Show phone screen] Trending audio use karo\nPoint 3: Comments mein engage karo — algorithm love karta hai\n\n[CTA - 45-60 sec]\nAgar helpful laga, toh follow karo aur save karo! ✨'},{icon:'🐦',title:'Twitter Thread',cl:'p-twitter',label:'Thread',text:"TWEET 1: Ek thread jo tumhari content game badal degi 🧵\n\nYe 5 secrets hain jo top Indian creators use karte hain (lekin koi nahi batata)\n\n👇\n\nTWEET 2: Secret 1: Consistency > Perfection\n\nHar din ek average post > Hafte mein ek perfect post\n\nAlgorithm ko daily signals chahiye. Simple."}];
+  demo.forEach(d=>{
+    sections.appendChild(createSection(d.icon,d.title,d.cl,[{label:d.label,text:d.text}]));
+  });
+  const note=document.createElement('div');
+  note.innerHTML=`<div style="background:rgba(139,92,246,0.1);border:1px solid rgba(139,92,246,0.25);border-radius:var(--r2);padding:16px;text-align:center;margin-top:8px"><div style="font-size:13px;color:var(--purple);font-weight:500;margin-bottom:4px">✦ Demo Mode</div><div style="font-size:12px;color:var(--text3)">Add your Anthropic API key to enable real AI generation. Get it free at console.anthropic.com</div></div>`;
+  sections.appendChild(note);
+}
+
+// ═══════════════════════════════════════
+// COPY
+// ═══════════════════════════════════════
+function copyCard(btn, encodedText){
+  const text=decodeURIComponent(encodedText);
+  navigator.clipboard.writeText(text).then(()=>{
+    btn.textContent='✓ Copied!';
+    btn.classList.add('copied');
+    btn.classList.remove('copy');
+    setTimeout(()=>{btn.textContent='Copy';btn.classList.remove('copied');btn.classList.add('copy');},2000);
+  });
+}
+
+function copyAll(){
+  if(!lastGeneratedContent){showToast('Nothing to copy yet','error');return;}
+  navigator.clipboard.writeText(lastGeneratedContent).then(()=>{
+    showToast('All content copied!','success');
+  });
+}
+
+async function regenItem(btn, platform, label){
+  const content=document.getElementById('contentInput').value.trim();
+  if(!content){showToast('No content to regenerate from','error');return;}
+  btn.textContent='⏳ Regenerating...';
+  btn.disabled=true;
+  const card=btn.closest('.output-card');
+  const textEl=card.querySelector('.oc-text');
+  const niche=document.getElementById('niche').value;
+  const langLabel=selectedLang==='hinglish'?'Hinglish':selectedLang==='hindi'?'Hindi':'English';
+  try{
+    const result=await callAI(`Regenerate a ${label} for ${platform} in ${langLabel} for a ${niche} creator. Original content: "${content.slice(0,500)}". Make it different from before, fresh and engaging. Output only the content, nothing else.`);
+    if(result&&textEl) textEl.textContent=result.trim();
+    showToast('Regenerated!','success');
+  }catch(e){showToast('Regeneration failed','error');}
+  btn.textContent='↻ Regenerate';
+  btn.disabled=false;
+}
+
+// ═══════════════════════════════════════
+// LOADING & TOAST
+// ═══════════════════════════════════════
+function showLoading(text,sub){
+  const el=document.getElementById('loadingOverlay');
+  document.getElementById('loadingText').textContent=text||'Generating...';
+  document.getElementById('loadingSubText').textContent=sub||'';
+  el.style.display='flex';
+}
+function hideLoading(){document.getElementById('loadingOverlay').style.display='none';}
+function showToast(msg,type=''){
+  const t=document.getElementById('toast');
+  t.textContent=msg;
+  t.className='toast'+(type?' '+type:'');
+  t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'),3000);
+}
+
+// ═══════════════════════════════════════
+// PRINT
+// ═══════════════════════════════════════
+</script>
+
+<style>
+@media print{
+  #landing{display:none!important}
+  .app-nav,.input-panel{display:none!important}
+  .app-main{grid-template-columns:1fr!important}
+  .output-panel{display:block!important}
+}
+</style>
+</body>
+</html>
